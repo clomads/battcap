@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiPo Cell Capacity Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔋 LiPo Cell Capacity Calculator</h1>
+            <p>Estimate the capacity of LiPo cells based on their physical dimensions</p>
+        </header>
+
+        <main>
+            <div class="calculator-card">
+                <div class="input-section">
+                    <h2>Cell Dimensions</h2>
+                    <div class="input-group">
+                        <label for="length">Length (mm)</label>
+                        <input type="number" id="length" placeholder="e.g., 65" min="1" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="width">Width (mm)</label>
+                        <input type="number" id="width" placeholder="e.g., 35" min="1" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="thickness">Thickness (mm)</label>
+                        <input type="number" id="thickness" placeholder="e.g., 3.2" min="0.1" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="chemistry">Chemistry Type</label>
+                        <select id="chemistry">
+                            <option value="lipo">LiPo (3.7V)</option>
+                            <option value="lithium-ion">Lithium-Ion (3.6V)</option>
+                            <option value="lifepo4">LiFePO4 (3.2V)</option>
+                        </select>
+                    </div>
+                    <button id="calculate" class="calculate-btn">Calculate Capacity</button>
+                </div>
+
+                <div class="results-section" id="results" style="display: none;">
+                    <h2>Estimated Capacity</h2>
+                    <div class="result-grid">
+                        <div class="result-card">
+                            <h3>Volume</h3>
+                            <p class="result-value" id="volume">-</p>
+                            <p class="result-unit">mm³</p>
+                        </div>
+                        <div class="result-card">
+                            <h3>Max Capacity</h3>
+                            <p class="result-value" id="maxCapacity">-</p>
+                            <p class="result-unit">mAh</p>
+                        </div>
+                        <div class="result-card">
+                            <h3>Typical Capacity</h3>
+                            <p class="result-value" id="typicalCapacity">-</p>
+                            <p class="result-unit">mAh</p>
+                        </div>
+                        <div class="result-card">
+                            <h3>Energy</h3>
+                            <p class="result-value" id="energy">-</p>
+                            <p class="result-unit">Wh</p>
+                        </div>
+                    </div>
+                    
+                    <div class="capacity-range">
+                        <h3>Capacity Range</h3>
+                        <div class="range-bar">
+                            <div class="range-fill" id="rangeFill"></div>
+                        </div>
+                        <p class="range-text">Typical: <span id="rangeText">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>How It Works</h2>
+                <p>This calculator estimates LiPo cell capacity using volume-based calculations and <strong>size-dependent energy density values</strong>:</p>
+                <ul>
+                    <li><strong>Volume Calculation:</strong> Length × Width × Thickness</li>
+                    <li><strong>Size Classification:</strong> Small (< 0.05L), Medium (0.05-0.5L), Large (> 0.5L)</li>
+                    <li><strong>Energy Density:</strong> Based on size category and chemistry type</li>
+                    <li><strong>Community Feedback:</strong> Continuously improved with user-reported actual capacities</li>
+                </ul>
+                <div class="disclaimer">
+                    <p><strong>Note:</strong> These are estimates only. Actual capacity may vary based on cell quality, manufacturer, and specific chemistry.</p>
+                </div>
+            </div>
+
+            <div class="data-management-card">
+                <h2>Data Management</h2>
+                <p>Help improve accuracy by reporting actual cell capacities, or manage your stored data:</p>
+                <div class="data-buttons">
+                    <button id="export-data" class="data-btn export-btn">📊 Export Community Data</button>
+                    <button id="clear-data" class="data-btn clear-btn">🗑️ Clear All Data</button>
+                </div>
+                <div class="data-info">
+                    <p><small>All data is stored locally in your browser using localStorage. No data is sent to external servers.</small></p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Created with ❤️ for the electronics community</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
